@@ -1,10 +1,32 @@
 name: Manual Workflow
 
-on: workflow_dispatch
-
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+      version:
+        description: "Version"
+        required: true
+        type: number
+        default: 'latest'
+        
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Print Hello Message
         run: echo "Hello Manan Ahuja...!!"
+
+      - name: Print Environment
+        run: echo "${{ inputs.environment }} is the environment name."
+
+      - name: Print Version
+        run: echo "${{ inputs.version }} is the version number we are installing."
